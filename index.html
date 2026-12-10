@@ -1,0 +1,238 @@
+index.html
+
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZONA ESPORT — мир CS2</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#090909;color:#f5f5f5}
+header{background:#111;border-bottom:2px solid #e32636;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px}
+.logo span{color:#ed2638}
+nav{display:flex;gap:9px;flex-wrap:wrap}
+button{cursor:pointer;border:1px solid #e32636;background:#171717;color:white;padding:11px 16px;border-radius:7px;font-weight:bold;transition:.2s}
+button:hover,button.active{background:#e32636;transform:translateY(-2px)}
+main{max-width:1100px;margin:auto;padding:35px 20px}
+.page{display:none;animation:show .3s ease}
+.page.active{display:block}
+@keyframes show{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.hero{min-height:330px;border:1px solid #333;border-radius:15px;padding:55px 35px;background:linear-gradient(90deg,#090909 30%,#270b10);display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(35px,7vw,65px);margin-bottom:15px}
+h1 span,h2 span{color:#ed2638}
+p{color:#c9c9c9;line-height:1.7;margin:12px 0}
+h2{font-size:32px;margin:10px 0 20px}
+h3{font-size:22px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:22px 0}
+.card{background:#151515;border:1px solid #333;border-radius:12px;padding:20px}
+.card img.player{width:100%;height:260px;object-fit:cover;object-position:top;border-radius:9px;background:#222}
+.team-logo{height:115px;display:flex;align-items:center;justify-content:center;gap:13px;background:#090909;border:1px solid #333;border-radius:10px;margin-bottom:15px}
+.team-logo .symbol{font-size:48px;font-weight:900;color:#ed2638}
+.team-logo.spirit .symbol{color:white}
+.team-logo strong{font-size:22px;letter-spacing:1px}
+.tag{display:inline-block;background:#321016;color:#ff6976;padding:6px 10px;border-radius:5px;font-size:13px;margin:5px 4px 5px 0}
+.back{margin:20px 0 0}
+.info{border-left:3px solid #e32636;padding:12px 17px;background:#151515;margin:18px 0}
+footer{text-align:center;padding:25px;color:#777;border-top:1px solid #333;margin-top:40px}
+a{color:#ff6674}
+@media(max-width:600px){header{padding:15px}nav{width:100%}nav button{flex:1}.hero{padding:30px 20px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ZONA <span>ESPORT</span></div>
+  <nav>
+    <button class="active" onclick="showPage('home',this)">Главная</button>
+    <button onclick="showPage('s1mple',this)">s1mple</button>
+    <button onclick="showPage('donk',this)">donk</button>
+    <button onclick="showPage('teams',this)">Команды</button>
+    <button onclick="showPage('cs2',this)">О CS2</button>
+  </nav>
+</header>
+
+<main>
+
+<section id="home" class="page active">
+  <div class="hero">
+    <div class="tag">КИБЕРСПОРТ • COUNTER-STRIKE 2</div>
+    <h1>МИР <span>КИБЕРСПОРТА</span></h1>
+    <p>Добро пожаловать в ZONA ESPORT! Здесь ты узнаешь о профессиональных игроках, известных командах и игре Counter-Strike 2.</p>
+    <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+      <button onclick="showPage('s1mple')">Биография s1mple</button>
+      <button onclick="showPage('donk')">Биография donk</button>
+      <button onclick="showPage('cs2')">Рассказ о CS2</button>
+    </div>
+  </div>
+
+  <h2 style="margin-top:35px">Популярные <span>игроки</span></h2>
+  <div class="grid">
+    <div class="card">
+      <img class="player" src="https://img-cdn.hltv.org/playerbodyshot/pJnWl_CzQDRYokGrTt9WU0.png?bg=3e4c54&h=800&ixlib=java-2.1.0&rect=117%2C8%2C467%2C467&s=36f49ef0c93613b296ce4150b403ac3f&w=800" alt="Фото s1mple">
+      <h3>s1mple</h3>
+      <p>Украинский профессиональный игрок в Counter-Strike.</p>
+      <button onclick="showPage('s1mple')">Подробнее</button>
+    </div>
+    <div class="card">
+      <img class="player" src="https://img-cdn.hltv.org/playerbodyshot/9KbLeAMmko7ldm2GMGeCno.png?bg=3e4c54&h=800&ixlib=java-2.1.0&rect=121%2C8%2C467%2C467&s=1fc916ec1b69f09152ba210db6509954&w=800" alt="Фото donk">
+      <h3>donk</h3>
+      <p>Молодой профессиональный игрок команды Team Spirit.</p>
+      <button onclick="showPage('donk')">Подробнее</button>
+    </div>
+  </div>
+</section>
+
+<section id="s1mple" class="page">
+  <h2>Биография <span>s1mple</span></h2>
+  <div class="grid">
+    <div class="card">
+      <img class="player" src="https://img-cdn.hltv.org/playerbodyshot/pJnWl_CzQDRYokGrTt9WU0.png?bg=3e4c54&h=800&ixlib=java-2.1.0&rect=117%2C8%2C467%2C467&s=36f49ef0c93613b296ce4150b403ac3f&w=800" alt="s1mple">
+    </div>
+    <div class="card">
+      <h3>Основная информация</h3>
+      <p><b>Настоящее имя:</b> Александр Костылев</p>
+      <p><b>Никнейм:</b> s1mple</p>
+      <p><b>Дата рождения:</b> 2 октября 1997 года</p>
+      <p><b>Страна:</b> Украина</p>
+      <p><b>Роль:</b> снайпер (AWPer)</p>
+      <p><b>Команда:</b> BC.Game Esports</p>
+      <span class="tag">CS2</span><span class="tag">AWPer</span><span class="tag">Украина</span>
+    </div>
+  </div>
+  <h3>История карьеры</h3>
+  <p>Александр Костылев, известный под ником s1mple, — один из самых известных игроков в истории Counter-Strike. Его профессиональная карьера началась в 2013 году.</p>
+  <p>В 2016 году он присоединился к Natus Vincere (NAVI). С этой командой он провёл много лет и добился больших успехов. В 2021 году s1mple выиграл главный турнир PGL Major Stockholm вместе с NAVI.</p>
+  <p>В 2018, 2021 и 2022 годах HLTV признавал его лучшим игроком года.</p>
+  <div class="info">Интересный факт: s1mple известен своей сильной игрой со снайперской винтовкой AWP.</div>
+  <button onclick="showPage('teams')">Посмотреть команду</button>
+  <button class="back" onclick="showPage('home')">← На главную</button>
+</section>
+
+<section id="donk" class="page">
+  <h2>Биография <span>donk</span></h2>
+  <div class="grid">
+    <div class="card">
+      <img class="player" src="https://img-cdn.hltv.org/playerbodyshot/9KbLeAMmko7ldm2GMGeCno.png?bg=3e4c54&h=800&ixlib=java-2.1.0&rect=121%2C8%2C467%2C467&s=1fc916ec1b69f09152ba210db6509954&w=800" alt="donk">
+    </div>
+    <div class="card">
+      <h3>Основная информация</h3>
+      <p><b>Настоящее имя:</b> Данил Крышковец</p>
+      <p><b>Никнейм:</b> donk</p>
+      <p><b>Дата рождения:</b> 25 января 2007 года</p>
+      <p><b>Город рождения:</b> Томск</p>
+      <p><b>Роль:</b> рифлер / энтри-фрагер</p>
+      <p><b>Команда:</b> Team Spirit</p>
+      <span class="tag">CS2</span><span class="tag">Rifler</span><span class="tag">Team Spirit</span>
+    </div>
+  </div>
+  <h3>История карьеры</h3>
+  <p>Данил Крышковец, известный как donk, стал известен благодаря своей яркой игре в Counter-Strike. Он начал развиваться в системе Team Spirit Academy, а затем перешёл в основной состав Team Spirit.</p>
+  <p>В 2024 году donk стал одним из главных открытий профессиональной сцены. Он помог Team Spirit выиграть крупный турнир IEM Katowice 2024 и получил множество индивидуальных наград.</p>
+  <p>В 2024 году HLTV поставил donk на первое место в рейтинге лучших игроков года.</p>
+  <div class="info">Интересный факт: donk известен агрессивным стилем игры и отличной стрельбой.</div>
+  <button onclick="showPage('teams')">Посмотреть команду</button>
+  <button class="back" onclick="showPage('home')">← На главную</button>
+</section>
+
+<section id="teams" class="page">
+  <h2>Киберспортивные <span>команды</span></h2>
+  <p>Профессиональные команды собирают сильных игроков, тренируются вместе и участвуют в турнирах по CS2.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="team-logo">
+        <div class="symbol">B</div>
+        <strong>BC.GAME</strong>
+      </div>
+      <h3>BC.Game Esports</h3>
+      <p>Команда, с которой связан украинский игрок s1mple. На PGL Major Singapore 2026 она выступала под временным названием GOSH.</p>
+      <span class="tag">Команда s1mple</span>
+      <p><a href="https://bcgameesports.com/" target="_blank">Официальный сайт команды</a></p>
+    </div>
+    <div class="card">
+      <div class="team-logo spirit">
+        <div class="symbol">♢</div>
+        <strong>TEAM SPIRIT</strong>
+      </div>
+      <h3>Team Spirit</h3>
+      <p>Известная киберспортивная организация. В её составе играет donk. Команда выступает на крупных турнирах по Counter-Strike 2.</p>
+      <span class="tag">Команда donk</span>
+      <p><a href="https://teamspirit.gg/" target="_blank">Официальный сайт команды</a></p>
+    </div>
+    <div class="card">
+      <div class="team-logo">
+        <div class="symbol">N</div>
+        <strong>NAVI</strong>
+      </div>
+      <h3>Natus Vincere</h3>
+      <p>Украинская киберспортивная организация. s1mple выступал за NAVI много лет и выиграл с ней PGL Major Stockholm 2021.</p>
+      <span class="tag">Бывшая команда s1mple</span>
+      <p><a href="https://navi.gg/" target="_blank">Официальный сайт NAVI</a></p>
+    </div>
+  </div>
+  <button class="back" onclick="showPage('home')">← На главную</button>
+</section>
+
+<section id="cs2" class="page">
+  <h2>Что такое <span>Counter-Strike 2?</span></h2>
+  <div class="card">
+    <h3>История игры</h3>
+    <p>Counter-Strike 2 — командная тактическая игра от компании Valve. Она вышла в 2023 году и стала продолжением серии Counter-Strike.</p>
+    <p>В игре две команды: террористы и контртеррористы. Игроки соревнуются в раундах, выполняют задачи и стараются победить соперников.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h3>Как проходят матчи?</h3>
+      <p>Команды играют раунды. Для победы важно взаимодействовать, выбирать тактику и помогать товарищам по команде.</p>
+    </div>
+    <div class="card">
+      <h3>Роли игроков</h3>
+      <p><b>AWPer</b> — игрок, который специализируется на снайперской винтовке.</p>
+      <p><b>Rifler</b> — игрок, который чаще использует автоматы.</p>
+      <p><b>IGL</b> — капитан, который руководит тактикой команды.</p>
+      <p><b>Support</b> — помогает команде гранатами и поддержкой.</p>
+    </div>
+    <div class="card">
+      <h3>Крупные турниры</h3>
+      <p>Профессиональные игроки участвуют в турнирах, например Major, IEM и BLAST. На них встречаются сильнейшие команды мира.</p>
+    </div>
+  </div>
+  <div class="info">Киберспорт — это не только игра, но и командная работа, дисциплина, тренировки и стратегия.</div>
+  <button class="back" onclick="showPage('home')">← На главную</button>
+</section>
+
+</main>
+
+<footer>
+  <p>ZONA ESPORT © 2026</p>
+  <p>Фан-сайт о Counter-Strike 2. Не является официальным сайтом игроков или команд.</p>
+</footer>
+
+<script>
+function showPage(pageId, button){
+  document.querySelectorAll('.page').forEach(page=>{
+    page.classList.remove('active');
+  });
+  const target=document.getElementById(pageId);
+  if(target){
+    target.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  document.querySelectorAll('nav button').forEach(btn=>{
+    btn.classList.remove('active');
+  });
+  if(button && button.closest('nav')){
+    button.classList.add('active');
+  } else {
+    const navButton=[...document.querySelectorAll('nav button')].find(btn=>
+      btn.getAttribute('onclick').includes("'" + pageId + "'")
+    );
+    if(navButton) navButton.classList.add('active');
+  }
+}
+</script>
+</body>
+</html>
